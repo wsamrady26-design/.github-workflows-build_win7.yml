@@ -1,4 +1,4 @@
-تثبيت الم# -*- coding: utf-8 -*-
+
 import sys
 import traceback
 import tkinter as tk
@@ -15,14 +15,12 @@ except ImportError:
     )
     sys.exit()
 
-
 def normalize_arabic(text):
     if not text:
         return ""
     text = str(text).strip()
     text = text.replace("أ", "ا").replace("إ", "ا").replace("آ", "ا").replace("ى", "ي")
     return text
-
 
 def identify_month(sheet, sheet_name):
     texts_to_check = [normalize_arabic(sheet_name)]
@@ -46,7 +44,6 @@ def identify_month(sheet, sheet_name):
         return "ديسمبر"
     return None
 
-
 def find_header_and_start_row(sheet):
     avg_start_col = None
 
@@ -68,7 +65,6 @@ def find_header_and_start_row(sheet):
 
     return avg_start_col, start_row
 
-
 def get_active_week_cols(sheet, start_row, first_grade_col, avg_start_col):
     active_weeks = []
     for week_start in range(first_grade_col, avg_start_col, 4):
@@ -84,7 +80,6 @@ def get_active_week_cols(sheet, start_row, first_grade_col, avg_start_col):
         if has_grades:
             active_weeks.append(week_start)
     return active_weeks
-
 
 def process_grades_and_transfer():
     root = tk.Tk()
@@ -271,7 +266,5 @@ def process_grades_and_transfer():
     finally:
         root.destroy()
 
-
 if __name__ == "__main__":
     process_grades_and_transfer()
-كتبات المتوافقة
